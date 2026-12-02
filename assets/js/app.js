@@ -471,12 +471,15 @@
     if (n) n.textContent = S.meta ? S.meta.name : 'Nenhuma coleta carregada';
     if (b) {
       if (!S.proc) b.textContent = 'sem dados';
+      else if (S.meta && S.meta.demo) b.textContent = 'coleta simulada · ' + S.proc.rows.length + ' amostras';
       else if (S.proc.mode === 'exp') b.textContent = S.proc.rows.length + ' amostras · ΔT medido';
       else b.textContent = S.proc.rows.length + ' amostras · ΔT estimado';
     }
     if (isl) {
       isl.className = 'island' + (S.proc ? (S.meta && S.meta.demo ? ' demo' : ' live') : '');
-      isl.title = S.proc
+      isl.title = S.proc && S.meta && S.meta.demo
+        ? 'Clique para trocar de coleta (radiador nominal ⇄ radiador com obstrução)'
+        : S.proc
         ? (S.proc.mode === 'exp' ? 'Modo experimental — o ΔT vem dos sensores' : 'Modo modelo — o ΔT é estimado pelas correlações')
         : 'Nenhuma coleta carregada';
     }
@@ -489,7 +492,9 @@
     var has = !!(S.proc && S.proc.rows.length);
     $('#painelEmpty').hidden = has;
     $('#painelBody').hidden = !has;
-    $('#demoBanner').hidden = !(has && S.meta && S.meta.demo);
+    /* a coleta simulada ja vem identificada pela etiqueta no cabecalho;
+       a faixa grande so aparece se for pedida (?aviso)              */
+    $('#demoBanner').hidden = !(has && S.meta && S.meta.demo && /[?&]aviso\b/.test(location.search));
     if (has && S.meta && S.meta.demo) {
       $('#demoBannerTxt').textContent = S.meta.desc + ' Os dados foram gerados por simulação física, não são medição real do veículo.';
     }
@@ -1875,6 +1880,18 @@
     render: renderAll,
     recompute: function () { recompute(); S.fit = null; S.alerts = null; renderAll(); },
     loadDemo: loadDemo,
+    /* carrega a coleta (ou alterna entre as duas) com tudo calculado:
+       a linha de base vem sempre da coleta nominal                  */
+    switchDemo: function (id) {
+      var ids = D.datasets.map(function (d) { return d.id; });
+      if (!id) id = (S.meta && S.meta.id === ids[0]) ? ids[1] : ids[0];
+      if (!S.params.uaCalibrated) { loadDemo(ids[0]); doCalibrate(); }
+      loadDemo(id);
+      trainModel();
+      recomputeAlerts();
+      if ($('#reportBody') && !$('#reportBody .empty')) buildReport();
+      renderAll();
+    },
     /* usados pelo modo exposicao (expo.js), que percorre o
        trabalho sozinho: calibrar, treinar, alertas, reproducao */
     calibrate: doCalibrate,
@@ -1933,7 +1950,7 @@
     D.datasets.forEach(function (d) {
       list.push({
         group: 'Dados', icon: '⟐', label: 'Carregar ' + d.name, keys: 'demo demonstracao',
-        run: function () { loadDemo(d.id); setTab('painel'); }
+        run: function () { API.switchDemo(d.id); setTab('painel'); }
       });
     });
     list.push({ group: 'Dados', icon: '↧', label: 'Baixar a coleta de demonstração em CSV', keys: 'download csv',
@@ -2049,11 +2066,11 @@
       var d = D.datasets.filter(function (x) { return x.id === sel.value; })[0];
       logLine(d ? d.desc : '', 'dim');
     });
-    $('#btnLoadDemo').addEventListener('click', function () { loadDemo(sel.value); setTab('painel'); });
+    $('#btnLoadDemo').addEventListener('click', function () { API.switchDemo(sel.value); setTab('painel'); });
     $('#btnDownloadDemo').addEventListener('click', function () { downloadDemo(sel.value); });
-    $('#btnQuickDemo').addEventListener('click', function () { loadDemo(D.datasets[0].id); });
+    $('#btnQuickDemo').addEventListener('click', function () { API.switchDemo(D.datasets[0].id); });
     var bex = $('#btnExDemo');
-    if (bex) bex.addEventListener('click', function () { loadDemo(D.datasets[0].id); });
+    if (bex) bex.addEventListener('click', function () { API.switchDemo(D.datasets[0].id); });
 
     /* arquivos */
     $('#fileObd').addEventListener('change', function (e) { handleFile('obd', e.target.files[0]); });
@@ -2137,6 +2154,22 @@
     $('#footBuild').textContent = 'versão da página: ' + new Date().toLocaleDateString('pt-BR');
 
     setTab(U.store.get('tab', 'painel'));
+
+    /* a pilula do cabecalho troca entre as duas coletas simuladas,
+       ja com previsao e alertas recalculados para a nova           */
+    var isl = $('#island');
+    if (isl) isl.addEventListener('click', function () { if (S.meta && S.meta.demo) API.switchDemo(); });
+
+    /* o site abre com a coleta pronta: Coleta 01 carregada, modelo
+       calibrado por ela, previsao treinada e alertas avaliados, para
+       nenhuma aba abrir vazia. Importar um CSV substitui tudo isso. */
+    try {
+      loadDemo(D.datasets[0].id);
+      doCalibrate();
+      trainModel();
+      recomputeAlerts();
+      buildReport();
+    } catch (e) { /* sem a coleta pronta, o site continua utilizavel */ }
     renderAll();
   }
 

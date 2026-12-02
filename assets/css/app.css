@@ -271,6 +271,11 @@ header.top{
 }
 .island.live .isl-dot{background:var(--ok);animation:breathe 2.4s ease-in-out infinite}
 .island.demo .isl-dot{background:var(--warn)}
+button.island{font:inherit;color:inherit;cursor:default;text-align:left}
+.island.demo{cursor:pointer}
+.island.demo:hover{border-color:var(--hair-strong);background:var(--surface-2)}
+.island .isl-swap{display:none;font-size:13px;color:var(--ink-3);padding:0 4px 0 2px;flex:0 0 auto}
+.island.demo .isl-swap{display:inline}
 @keyframes breathe{
   0%,100%{box-shadow:0 0 0 0 rgba(15,143,98,.45)}
   50%{box-shadow:0 0 0 5px rgba(15,143,98,0)}

@@ -42,6 +42,15 @@ Qualquer ação da plataforma também é alcançável pelo teclado: **Ctrl+K** (
 uma busca sobre tudo que ela sabe fazer — trocar de aba, carregar uma coleta, calibrar,
 treinar o modelo, exportar.
 
+## Ao abrir
+
+O site já abre com a **Coleta 01** carregada, o modelo calibrado por ela, a previsão
+treinada, os alertas avaliados e o relatório pronto: nenhuma aba começa vazia. Clicar na
+pílula da coleta no cabeçalho (⇄) troca para a **Coleta 02**, a do radiador obstruído, também
+já com tudo recalculado, usando a Coleta 01 como linha de base. Importar um CSV substitui a
+coleta simulada. A faixa grande de *dados sintéticos* aparece só com `?aviso` no endereço;
+fora isso, a etiqueta **coleta simulada** no cabeçalho identifica a coleta.
+
 ## Modo exposição
 
 Para deixar a plataforma rodando sozinha num estande, sem ninguém explicar: abra
