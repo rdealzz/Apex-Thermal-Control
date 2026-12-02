@@ -415,7 +415,7 @@ A aba de importação gera duas coletas sintéticas, para validar a plataforma a
 primeira campanha real:
 
 - **Coleta 01 — radiador nominal**: ciclo urbano + rodovia + congestionamento, 30 min.
-- **Coleta 02 — radiador com obstrução**: mesmo ciclo com 54% de perda de UA e
+- **Coleta 02 — radiador com obstrução**: mesmo ciclo com 62% de perda de UA e
   eletroventilador enfraquecido; a temperatura cruza o limite crítico e a detecção de
   anomalia dispara.
 

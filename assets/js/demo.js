@@ -29,10 +29,10 @@
     {
       id: 'degradado',
       name: 'Coleta 02 — radiador com obstrução de aletas',
-      desc: 'Mesmo ciclo, com 45% de perda de UA (aletas obstruídas) e eletroventilador enfraquecido. Cenário de falha para validar a detecção de anomalia.',
+      desc: 'Mesmo ciclo, com 62% de perda de UA (aletas obstruídas) e eletroventilador enfraquecido. Cenário de falha para validar a detecção de anomalia.',
       seed: 771203,
       tAmb: 34,
-      uaScaleSim: 0.46,
+      uaScaleSim: 0.38,
       vFanSim: 0.95,
       acOn: true,
       dur: 1800

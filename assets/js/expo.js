@@ -59,17 +59,6 @@
       }
     },
     {
-      tab: 'ia', dur: 26000,
-      prep: function (A) { A.train(); },
-      title: 'Previsão da temperatura com IA',
-      text: function (s) {
-        var mae = s.fit && s.fit.test ? s.fit.test.mae : NaN;
-        return 'Um modelo híbrido (física + regressão) prevê a temperatura do líquido 5 minutos à frente. ' +
-          'Em dados que ele não viu no treino, errou em média ' + br(mae, 2) + ' °C' +
-          (mae <= 2 ? ', dentro da meta do projeto (até 2 °C).' : ' — a meta do projeto é chegar a 2 °C.');
-      }
-    },
-    {
       tab: 'painel', dur: 24000, play: true,
       prep: function (A) { A.loadDemo('degradado'); },
       title: 'O mesmo trajeto com o radiador obstruído',
@@ -80,14 +69,25 @@
       }
     },
     {
+      tab: 'ia', dur: 26000,
+      prep: function (A) { A.train(); },
+      title: 'Previsão da temperatura com IA',
+      text: function (s) {
+        var mae = s.fit && s.fit.test ? s.fit.test.mae : NaN;
+        return 'Um modelo híbrido (física + regressão) prevê a temperatura do líquido 5 minutos à frente, aqui no trajeto com o radiador obstruído. ' +
+          'Em dados que ele não viu no treino, errou em média ' + br(mae, 2) + ' °C' +
+          (mae <= 2 ? ', dentro da meta do projeto (até 2 °C).' : ' — a meta do projeto é chegar a 2 °C.');
+      }
+    },
+    {
       tab: 'alertas', dur: 26000,
-      prep: function (A) { A.train(); A.alerts(); },
+      prep: function (A) { if (!(A.state().fit && A.state().fit.ok)) A.train(); A.alerts(); },
       title: 'Alertas preditivos',
       text: function (s) {
         var a = s.alerts, p = s.params || {};
         if (a && isFinite(a.leadMean)) {
           return 'A previsão avisou que o limite crítico ia ser atingido com ' + br(a.leadMean / 60, 1) +
-            ' minuto(s) de antecedência — tempo para ligar o ventilador antes, ou parar o carro com segurança.';
+            ' minutos de antecedência — tempo para ligar o ventilador antes, ou parar o carro com segurança.';
         }
         /* sem cruzamento do limite critico a tela diz isso; a legenda
            nao pode prometer uma antecedencia que ela nao mostra      */
