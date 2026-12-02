@@ -42,6 +42,25 @@ Qualquer ação da plataforma também é alcançável pelo teclado: **Ctrl+K** (
 uma busca sobre tudo que ela sabe fazer — trocar de aba, carregar uma coleta, calibrar,
 treinar o modelo, exportar.
 
+## Modo exposição
+
+Para deixar a plataforma rodando sozinha num estande, sem ninguém explicar: abra
+`index.html?expo` (ou **Ctrl+K → Modo exposição**). Ela carrega a Coleta 01, calibra,
+treina o modelo, troca para a Coleta 02 e passa por Painel, Entenda o cálculo, Análise
+térmica, Previsão, Alertas e Relatório, em loop, com uma legenda grande embaixo que explica
+cada tela com os números que estão nela. A página rola devagar para mostrar o que fica
+abaixo da dobra, e a tela não apaga enquanto o modo estiver ligado.
+
+| Tecla | Faz |
+| --- | --- |
+| clique, toque ou qualquer tecla | pausa; depois de 30 s sem mexer, retoma sozinho |
+| `→` / `←` | próxima / tela anterior |
+| `F` | tela cheia |
+| `Esc` | sai do modo |
+
+A faixa grande de *dados sintéticos* fica recolhida numa etiqueta discreta,
+**coleta simulada**, que aparece na legenda em todas as telas.
+
 ## Dois modos
 
 A plataforma tem duas peles, e as duas rodam exatamente o mesmo cálculo.

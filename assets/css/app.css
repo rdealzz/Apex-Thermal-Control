@@ -1006,3 +1006,43 @@ footer.foot{border-top:1px solid var(--hair);padding:22px 0 34px;color:var(--ink
   .report h3,.report h4{break-after:avoid}
   .report tr,.report .note,.report dl{break-inside:avoid}
 }
+
+/* ============================================================
+   Modo exposicao (expo.js): legenda fixa embaixo, em corpo de
+   ler a dois metros, e a faixa grande de demonstracao recolhida
+   na etiqueta da propria legenda
+   ============================================================ */
+html.expo #demoBanner{display:none!important}
+html.expo main.wrap{padding-bottom:190px}
+html.expo footer.foot{padding-bottom:190px}
+.expo-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:900;
+  background:var(--surface);border-top:1px solid var(--hair-strong);
+  box-shadow:0 -12px 40px -18px rgba(13,15,20,.35);color:var(--ink);
+}
+.expo-prog{height:4px;background:var(--hair-2);overflow:hidden}
+.expo-prog span{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.expo-bar.paused .expo-prog span{background:var(--ink-4)}
+.expo-in{max-width:1280px;margin:0 auto;padding:18px 28px 22px;display:flex;gap:26px;align-items:flex-start}
+.expo-idx{
+  flex:0 0 auto;font-family:var(--mono);font-size:15px;font-weight:600;color:var(--acc);
+  border:1px solid var(--hair-strong);border-radius:var(--r-sm);padding:8px 11px;margin-top:3px;
+}
+.expo-txt{flex:1 1 auto;min-width:0}
+.expo-txt h2{font-size:clamp(20px,2.1vw,30px);margin-bottom:6px}
+.expo-txt p{margin:0;font-size:clamp(15px,1.35vw,19px);line-height:1.45;color:var(--ink-2);max-width:78ch}
+.expo-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:5px}
+.expo-tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-4);
+  border:1px solid var(--hair);border-radius:99px;padding:3px 9px;white-space:nowrap;
+}
+.expo-state{font-size:12px;color:var(--ink-3);text-align:right;max-width:200px}
+.expo-bar.swap .expo-txt{animation:expoIn .5s ease both}
+@keyframes expoIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:700px){
+  .expo-in{padding:12px 16px 14px;gap:12px;flex-wrap:wrap}
+  .expo-idx{display:none}
+  .expo-side{flex-direction:row;align-items:center;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.expo-bar.swap .expo-txt{animation:none}}
+@media print{.expo-bar{display:none}}

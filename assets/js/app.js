@@ -1875,6 +1875,12 @@
     render: renderAll,
     recompute: function () { recompute(); S.fit = null; S.alerts = null; renderAll(); },
     loadDemo: loadDemo,
+    /* usados pelo modo exposicao (expo.js), que percorre o
+       trabalho sozinho: calibrar, treinar, alertas, reproducao */
+    calibrate: doCalibrate,
+    train: trainModel,
+    alerts: function () { if (S.fit && S.fit.ok) { recomputeAlerts(); renderAlerts(); renderPainel(); } },
+    play: function (on) { if (!!S.playing !== !!on) togglePlay(); },
     /* chamada pelo speed mode quando a pele troca: paleta, tema dos
        graficos e um redesenho completo                             */
     modeChanged: function (mode) {
@@ -1958,6 +1964,8 @@
 
     list.push({ group: 'Interface', icon: '◐', label: 'Alternar o speed mode', keys: 'speed modo tema',
       hint: 'easter egg', run: function () { if (ATC.Speed) ATC.Speed.toggle(); } });
+    list.push({ group: 'Interface', icon: '▶', label: 'Modo exposição — apresentação automática', keys: 'expo exposicao apresentacao feira kiosk',
+      hint: 'Esc sai', run: function () { if (ATC.Expo) ATC.Expo.start(); } });
     list.push({ group: 'Interface', icon: '♪', label: 'Ligar ou desligar o som da interface', keys: 'som audio',
       run: function () { var b = $('#btnSound'); if (b) b.click(); } });
 
